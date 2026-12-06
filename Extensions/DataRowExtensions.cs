@@ -48,7 +48,7 @@ public static class DataRowExtensions
             }
             else
             {
-                p = ColumnNameMapUtils.GetModelPropertyForDbColumn(classType, colName, customColumnNames);
+                p = ColumnNameMapUtils.GetModelPropertyForDbColumn(classType, colName, customColumnNames!);
 
                 if (p == null)
                     continue;
