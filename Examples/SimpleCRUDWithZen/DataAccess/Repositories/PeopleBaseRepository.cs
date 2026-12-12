@@ -11,7 +11,7 @@ namespace DataAccess.Repositories;
 public class PeopleBaseRepository : BaseRepository, IPeopleRepository
 {
     protected virtual string PERSON_TABLE_NAME { get; set; } = "person";
-    
+
     protected virtual string UPLOADS_TABLE_NAME { get; set; } = "uploads";
 
     protected virtual string P_GET_ALL_PEOPLE { get; set; } = "p_get_all_people";
@@ -66,7 +66,7 @@ public class PeopleBaseRepository : BaseRepository, IPeopleRepository
 
     public virtual async Task BulkInsertAsync(List<Person> people)
     {
-        await using var conn = await _dbConnectionFactory!.BuildAsync();
+        using var conn = await _dbConnectionFactory!.BuildAsync();
 
         await people.BulkInsertAsync(conn, PERSON_TABLE_NAME);
     }
@@ -128,7 +128,7 @@ public class PeopleBaseRepository : BaseRepository, IPeopleRepository
               from {UPLOADS_TABLE_NAME}
              order by id
             """;
-        
+
         var uploads = await sql.QueryAsync<UploadFileModel>(_dbConnectionFactory!);
 
         if (uploads == null)

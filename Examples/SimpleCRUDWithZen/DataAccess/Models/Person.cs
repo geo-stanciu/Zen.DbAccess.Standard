@@ -23,11 +23,9 @@ public class Person : ResponseModel
     public DateTime? UpdatedAt { get; set; }
 
     [JsonIgnore]
-    [System.Text.Json.Serialization.JsonIgnore]
     private string? _line_as_json;
 
     [JsonIgnore]
-    [System.Text.Json.Serialization.JsonIgnore]
     [JsonDbType]
     public string? line_as_json
     {
